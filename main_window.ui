@@ -1,0 +1,553 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>740</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>780</width>
+    <height>620</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1440</width>
+    <height>1000</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Калькулятор стоимости заказа</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#centralwidget {
+    background-color: #f4f6fb;
+}
+QFrame#headerFrame {
+    background-color: #2f4b7c;
+    border-radius: 10px;
+}
+QLabel#titleLabel {
+    color: #ffffff;
+    font-size: 20pt;
+    font-weight: bold;
+}
+QLabel#hintLabel {
+    color: #cfd9ef;
+    font-size: 10pt;
+}
+QGroupBox {
+    background-color: #ffffff;
+    border: 1px solid #d7dde8;
+    border-radius: 8px;
+    margin-top: 14px;
+    padding-top: 10px;
+    font-weight: bold;
+    color: #2f4b7c;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 6px;
+}
+QLabel#fieldLabel {
+    color: #40485c;
+    font-weight: normal;
+}
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    background-color: #ffffff;
+    border: 1px solid #c3ccdd;
+    border-radius: 6px;
+    padding: 5px 7px;
+    min-height: 20px;
+    color: #1f2533;
+    font-weight: normal;
+}
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+    border: 1px solid #4a76c4;
+}
+QPushButton {
+    background-color: #e8eefb;
+    border: 1px solid #b9c8e6;
+    border-radius: 6px;
+    padding: 8px 14px;
+    color: #24314d;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #dbe6fa;
+}
+QPushButton:pressed {
+    background-color: #c9d8f5;
+}
+QPushButton#calcButton {
+    background-color: #2f4b7c;
+    border: 1px solid #23395f;
+    color: #ffffff;
+}
+QPushButton#calcButton:hover {
+    background-color: #3c5c93;
+}
+QLabel#totalLabel {
+    color: #1d7a4d;
+    font-size: 15pt;
+    font-weight: bold;
+}
+QPlainTextEdit#resultEdit {
+    background-color: #fbfcfe;
+    border: 1px solid #d7dde8;
+    border-radius: 6px;
+    font-family: Consolas, Courier New, monospace;
+    font-size: 10pt;
+    font-weight: normal;
+    color: #1f2533;
+}
+QListWidget#historyList {
+    background-color: #fbfcfe;
+    border: 1px solid #d7dde8;
+    border-radius: 6px;
+    font-weight: normal;
+}
+QProgressBar {
+    border: 1px solid #c3ccdd;
+    border-radius: 6px;
+    background-color: #ffffff;
+    text-align: center;
+    height: 18px;
+    font-weight: normal;
+}
+QProgressBar::chunk {
+    background-color: #4a76c4;
+    border-radius: 5px;
+}
+QStatusBar {
+    background-color: #e8eefb;
+    color: #2f4b7c;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="rootLayout">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>14</number>
+    </property>
+    <property name="topMargin">
+     <number>14</number>
+    </property>
+    <property name="rightMargin">
+     <number>14</number>
+    </property>
+    <property name="bottomMargin">
+     <number>14</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="headerFrame">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <layout class="QVBoxLayout" name="headerLayout">
+       <property name="leftMargin">
+        <number>16</number>
+       </property>
+       <property name="topMargin">
+        <number>12</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <property name="bottomMargin">
+        <number>12</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="titleLabel">
+         <property name="text">
+          <string>Калькулятор стоимости заказа</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="hintLabel">
+         <property name="text">
+          <string>Введите данные о товаре и параметры расчёта, затем нажмите «Рассчитать»</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="columnsLayout" stretch="3,2">
+      <property name="spacing">
+       <number>12</number>
+      </property>
+      <item>
+       <layout class="QVBoxLayout" name="leftLayout">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <item>
+         <widget class="QGroupBox" name="groupProduct">
+          <property name="title">
+           <string>1. Товар и стоимость</string>
+          </property>
+          <layout class="QGridLayout" name="productGrid">
+           <property name="horizontalSpacing">
+            <number>8</number>
+           </property>
+           <property name="verticalSpacing">
+            <number>8</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelName">
+             <property name="text">
+              <string>Наименование:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1" colspan="2">
+            <widget class="QLineEdit" name="nameEdit">
+             <property name="placeholderText">
+              <string>Например: Ноутбук Lenovo</string>
+             </property>
+             <property name="clearButtonEnabled">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="labelPrice">
+             <property name="text">
+              <string>Цена за единицу:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="priceEdit">
+             <property name="placeholderText">
+              <string>0.00</string>
+             </property>
+             <property name="clearButtonEnabled">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="2">
+            <widget class="QComboBox" name="currencyCombo">
+             <item>
+              <property name="text">
+               <string>RUB</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>USD</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>EUR</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CNY</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="labelQty">
+             <property name="text">
+              <string>Количество:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QSpinBox" name="qtySpin">
+             <property name="minimum">
+              <number>1</number>
+             </property>
+             <property name="maximum">
+              <number>9999</number>
+             </property>
+             <property name="value">
+              <number>1</number>
+             </property>
+             <property name="suffix">
+              <string> шт.</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupParams">
+          <property name="title">
+           <string>2. Параметры расчёта</string>
+          </property>
+          <layout class="QGridLayout" name="paramsGrid">
+           <property name="horizontalSpacing">
+            <number>8</number>
+           </property>
+           <property name="verticalSpacing">
+            <number>8</number>
+           </property>
+           <item row="0" column="0" colspan="2">
+            <widget class="QRadioButton" name="radioRetail">
+             <property name="text">
+              <string>Розничный клиент</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="2" colspan="2">
+            <widget class="QRadioButton" name="radioWholesale">
+             <property name="text">
+              <string>Оптовый клиент</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0" colspan="2">
+            <widget class="QRadioButton" name="radioPartner">
+             <property name="text">
+              <string>Партнёр</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0" colspan="2">
+            <widget class="QCheckBox" name="deliveryCheck">
+             <property name="text">
+              <string>Доставка (+450 руб.)</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="2" colspan="2">
+            <widget class="QCheckBox" name="insuranceCheck">
+             <property name="text">
+              <string>Страхование (2 %)</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="labelDiscount">
+             <property name="text">
+              <string>Скидка:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1" colspan="3">
+            <layout class="QHBoxLayout" name="discountLayout">
+             <item>
+              <widget class="QSlider" name="discountSlider">
+               <property name="maximum">
+                <number>30</number>
+               </property>
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="discountLabel">
+               <property name="minimumSize">
+                <size>
+                 <width>44</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>0 %</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel" name="labelRate">
+             <property name="text">
+              <string>Курс валюты:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1" colspan="3">
+            <widget class="QDoubleSpinBox" name="rateSpin">
+             <property name="decimals">
+              <number>2</number>
+             </property>
+             <property name="minimum">
+              <double>1.000000000000000</double>
+             </property>
+             <property name="maximum">
+              <double>1000.000000000000000</double>
+             </property>
+             <property name="value">
+              <double>1.000000000000000</double>
+             </property>
+             <property name="suffix">
+              <string> руб.</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupActions">
+          <property name="title">
+           <string>3. Действия</string>
+          </property>
+          <layout class="QGridLayout" name="actionsGrid">
+           <property name="horizontalSpacing">
+            <number>8</number>
+           </property>
+           <property name="verticalSpacing">
+            <number>8</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QPushButton" name="calcButton">
+             <property name="text">
+              <string>Рассчитать</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QPushButton" name="clearButton">
+             <property name="text">
+              <string>Очистить</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QPushButton" name="aboutButton">
+             <property name="text">
+              <string>О программе</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QPushButton" name="exitButton">
+             <property name="text">
+              <string>Выход</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="leftSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>10</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="rightLayout">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <item>
+         <widget class="QGroupBox" name="groupResult">
+          <property name="title">
+           <string>Результат расчёта</string>
+          </property>
+          <layout class="QVBoxLayout" name="resultLayout">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="totalLabel">
+             <property name="text">
+              <string>Итого: 0.00 руб.</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPlainTextEdit" name="resultEdit">
+             <property name="readOnly">
+              <bool>true</bool>
+             </property>
+             <property name="placeholderText">
+              <string>Здесь появится подробная расшифровка расчёта</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QProgressBar" name="progressBar">
+             <property name="maximum">
+              <number>100</number>
+             </property>
+             <property name="value">
+              <number>0</number>
+             </property>
+             <property name="format">
+              <string>Скидка: %p %</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupHistory">
+          <property name="title">
+           <string>История расчётов</string>
+          </property>
+          <layout class="QVBoxLayout" name="historyLayout">
+           <item>
+            <widget class="QListWidget" name="historyList">
+             <property name="alternatingRowColors">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
+
+
